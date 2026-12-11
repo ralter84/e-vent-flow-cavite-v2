@@ -154,7 +154,7 @@ async function seed() {
 
     await tx.user.create({ data: admin })
     return 'Admin account created.'
-  }, { timeout: 15_000 })
+ }, { maxWait: 20_000, timeout: 15_000 })
 
   console.log('Seed complete: 3 services, 2 sample packages, and 3 sample delivery rates.')
   console.log(result)
