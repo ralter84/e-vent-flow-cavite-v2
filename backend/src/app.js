@@ -2,6 +2,8 @@ import express from 'express'
 import cookieParser from 'cookie-parser'
 import { prisma } from './config/prisma.js'
 import routes from './routes/index.js'
+import { extname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const app = express()
 
@@ -30,6 +32,29 @@ app.get('/api/health', async (_req, res) => {
 })
 
 app.use('/api', routes)
+
+app.use('/api', (_req, res) => {
+  res.status(404).json({ message: 'API route not found.' })
+})
+
+if (process.env.NODE_ENV === 'production') {
+  const frontendDist = fileURLToPath(
+    new URL('../../frontend/dist/', import.meta.url),
+  )
+
+  app.use(express.static(frontendDist))
+
+  app.get(/.*/, (req, res, next) => {
+    const isSocketPath =
+      req.path === '/socket.io' || req.path.startsWith('/socket.io/')
+
+    if (isSocketPath || extname(req.path) || !req.accepts('html')) {
+      return next()
+    }
+
+    return res.sendFile('index.html', { root: frontendDist })
+  })
+}
 
 app.use((error, _req, res, _next) => {
   if (error.type === 'entity.parse.failed') {
