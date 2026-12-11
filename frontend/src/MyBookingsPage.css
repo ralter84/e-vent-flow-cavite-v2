@@ -1,0 +1,58 @@
+.my-bookings-page {
+  width: min(calc(100% - 2rem), 58rem);
+  margin: 2rem auto;
+  color: #1c1917;
+}
+
+.my-bookings-page h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  font-weight: 700;
+}
+
+.my-bookings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.my-bookings-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.my-booking-card {
+  padding: 1rem;
+  border: 1px solid #e7e2da;
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.my-booking-card h2 { font-size: 1.1rem; font-weight: 800; }
+.my-booking-card p { margin-top: 0.3rem; }
+.my-booking-code, .my-bookings-error { color: #92400e; }
+
+.booking-status {
+  padding: 0.25rem 0.6rem;
+  border-radius: 2rem;
+  background: #ede9e5;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.booking-status-pending { color: #92400e; background: #fff0dc; }
+.booking-status-confirmed { color: #1e3a8a; background: #edf1ff; }
+.booking-status-completed { color: #166534; background: #ecf6ee; }
+
+.my-booking-receipt { margin-top: 0.8rem; }
+
+.my-booking-receipt summary {
+  cursor: pointer;
+  color: #92400e;
+  font-weight: 750;
+}
+
+.my-bookings-list > button { justify-self: start; }

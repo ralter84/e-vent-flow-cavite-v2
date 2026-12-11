@@ -1,0 +1,159 @@
+.admin-catalog {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #faf8f5;
+}
+
+.admin-rail {
+  padding: 1.4rem 1rem;
+  color: #fff5e8;
+  background: #1c1917;
+}
+
+.admin-rail p { margin-top: 0.3rem; color: #e7c9a7; }
+.admin-rail a { display: inline-block; margin-top: 1.3rem; text-decoration: underline; }
+.admin-rail nav { display: grid; gap: 0.45rem; margin-top: 1.5rem; }
+
+.admin-rail nav button {
+  padding: 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  text-align: left;
+}
+
+.admin-rail nav button[aria-pressed="true"] {
+  border-color: #765231;
+  background: #3b2a1d;
+}
+
+.admin-main {
+  width: min(100%, 72rem);
+  padding: clamp(1rem, 3vw, 2.4rem);
+}
+
+.admin-main h1,
+.admin-access h1 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 800;
+}
+
+.admin-main h2 { font-size: 1.2rem; font-weight: 800; }
+.admin-main h3 { font-weight: 750; }
+
+.admin-row,
+.admin-record,
+.admin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.admin-row,
+.admin-record { justify-content: space-between; }
+
+.admin-panel,
+.admin-editor,
+.admin-access {
+  padding: 1rem;
+  border: 1px solid var(--line, #e7e2da);
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.admin-panel, .admin-editor { margin-top: 1rem; }
+.admin-subheading { margin-top: 1.2rem; }
+.admin-record { padding-block: 0.7rem; border-bottom: 1px solid #e7e2da; }
+.admin-record:last-child { border-bottom: 0; }
+.admin-record p, .admin-panel p { color: #57534e; font-size: 0.88rem; }
+
+.admin-editor,
+.admin-editor label {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.admin-editor { gap: 0.75rem; }
+
+.admin-editor input:not([type="checkbox"]),
+.admin-editor textarea {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid #cfc4b6;
+  border-radius: 0.5rem;
+}
+
+.admin-editor label.admin-checkbox {
+  display: flex;
+  align-items: center;
+}
+
+.admin-editor > .button { justify-self: start; }
+.admin-error { color: #991b1b; }
+.admin-feedback { margin-top: 0.65rem; }
+.admin-catalog button:disabled { cursor: not-allowed; opacity: 0.55; }
+.admin-access { max-width: 35rem; margin: 2rem auto; }
+.admin-access p { margin: 0.65rem 0 1rem; }
+
+@media (max-width: 750px) {
+  .admin-catalog { grid-template-columns: 1fr; }
+  .admin-rail nav { display: flex; flex-wrap: wrap; }
+}
+
+.admin-slide-record {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+}
+
+.admin-slide-record img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 0.5rem;
+  background: #eee7dc;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.admin-slide-record h3 {
+  white-space: pre-line;
+}
+
+@media (max-width: 680px) {
+  .admin-slide-record {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-slide-record img {
+    max-width: 12rem;
+  }
+}
+
+.admin-editor select {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid #cfc4b6;
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.admin-booking-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.admin-booking-details {
+  grid-column: 1 / -1;
+}
+
+.admin-booking-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #92400e;
+}
+
+@media (max-width: 750px) {
+  .admin-booking-record {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
