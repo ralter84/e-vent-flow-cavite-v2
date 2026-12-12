@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import PackageExplorer from './PackageExplorer.jsx'
 import AvailabilityCalendar from './AvailabilityCalendar.jsx'
 import EventDetailsForm from './EventDetailsForm.jsx'
@@ -12,6 +12,8 @@ import AdminCatalogPage from './AdminCatalogPage.jsx'
 import MyBookingsPage from './MyBookingsPage.jsx'
 import CustomerReviews from './CustomerReviews.jsx'
 import { CustomerChat } from './LiveChat.jsx'
+import SiteMotion from './SiteMotion.jsx'
+import SectorArtwork from './SectorArtwork.jsx'
 const services = [
   {
     name: 'Sunday Color Studio',
@@ -36,6 +38,9 @@ const services = [
   },
 ]
 
+const HERO_SLIDE_DURATION = 5000
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+
 const fallbackSlides = [
   {
     eyebrow: 'Unified event booking across Cavite',
@@ -59,97 +64,6 @@ const fallbackSlides = [
   },
 ]
 
-function Artwork({ type, className }) {
-  const id = useId()
-  const isProjector = type === 'projector'
-  const light = isProjector ? '#91A9D0' : '#FFD19B'
-
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 600 260"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id={`${id}-back`} x2="0" y2="1">
-          <stop stopColor={isProjector ? '#526E9A' : '#B97953'} />
-          <stop offset="1" stopColor={isProjector ? '#18243B' : '#492D28'} />
-        </linearGradient>
-
-        <radialGradient id={`${id}-light`}>
-          <stop stopColor={light} />
-          <stop offset="1" stopColor={light} stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <rect width="600" height="260" fill={`url(#${id}-back)`} />
-      <ellipse cx="423" cy="93" rx="235" ry="170" fill={`url(#${id}-light)`} />
-
-      {Array.from({ length: 25 }, (_, index) => (
-        <circle
-          key={index}
-          cx={22 + (index * 73) % 570}
-          cy={12 + (index * 41) % 143}
-          r={index % 4 === 0 ? 3.5 : 2}
-          fill="#FFE0B1"
-          opacity={index % 3 === 0 ? 0.55 : 0.28}
-        />
-      ))}
-
-      {type === 'studio' && (
-        <>
-          <circle cx="416" cy="92" r="50" fill="#FFD39B" opacity=".55" />
-          <path d="M0 210q143-82 282-23t318-29v102H0Z" fill="#6C4237" />
-          <ellipse cx="414" cy="238" rx="170" ry="17" fill="#382623" opacity=".72" />
-          <circle cx="399" cy="139" r="12" fill="#71443A" />
-          <circle cx="442" cy="123" r="11" fill="#684035" />
-          <path d="M374 235l16-53q4-18 14-24 13 8 18 26l15 51Z" fill="#F4CCAD" />
-          <path d="M430 235v-68q0-24 13-31 21 10 22 34l4 65Z" fill="#674137" />
-        </>
-      )}
-
-      {type === 'cart' && (
-        <>
-          <rect x="207" y="61" width="278" height="141" rx="7" fill="#553021" />
-          <path d="M188 87l25-47h269l23 47Z" fill="#F0CD9F" />
-          <path
-            d="M235 85l18-43m50 43 8-43m53 43-5-43m63 43-17-43"
-            stroke="#A85837"
-            strokeWidth="24"
-          />
-          <path
-            d="M266 142q12-30 33-8 17-24 43 8m19 0q15-30 36-7 14-23 37 7"
-            fill="#FFCA73"
-          />
-          <rect x="204" y="143" width="285" height="15" rx="4" fill="#FFE3B8" />
-          <rect x="216" y="158" width="261" height="53" rx="4" fill="#AA6243" />
-          <circle cx="246" cy="214" r="17" fill="#3E2920" />
-          <circle cx="448" cy="214" r="17" fill="#3E2920" />
-        </>
-      )}
-
-      {isProjector && (
-        <>
-          <rect x="253" y="35" width="232" height="134" rx="4" fill="#F7EEE2" />
-          <rect x="261" y="43" width="216" height="114" fill="#8BA6CB" />
-          <circle cx="425" cy="69" r="17" fill="#F5CB91" />
-          <path d="M262 151l65-65 52 43 32-25 65 53H262Z" fill="#344B76" />
-          <path
-            d="M369 169v63m-29 0 29-14 29 14"
-            fill="none"
-            stroke="#D2DAE8"
-            strokeWidth="4"
-          />
-          <path d="M211 198l58-61 34 11-91 58Z" fill="#DDE8FF" opacity=".3" />
-          <rect x="125" y="193" width="93" height="25" rx="6" fill="#E7E4DF" />
-          <circle cx="202" cy="205" r="6" fill="#526C94" />
-        </>
-      )}
-    </svg>
-  )
-}
-
 export default function App() {
   const { user, authLoading, signIn, signOut, registerAccount, clearSession } = useAuth()
   const {
@@ -158,6 +72,9 @@ export default function App() {
   } = useCatalog()
 
   const [activeSlide, setActiveSlide] = useState(0)
+  const [carouselPlaying, setCarouselPlaying] = useState(
+    () => !window.matchMedia(REDUCED_MOTION_QUERY).matches,
+  )
   const [menuOpen, setMenuOpen] = useState(false)
   const [dialogContent, setDialogContent] = useState(null)
   const [activeProvider, setActiveProvider] = useState('studio')
@@ -256,11 +173,38 @@ export default function App() {
     signInDialogRef.current?.showModal()
   }
 
+  const pagePath = window.location.pathname.replace(/\/$/, '')
+  const isLandingPage = pagePath !== '/admin/catalog' && pagePath !== '/my-bookings'
   const slides = liveSlides ?? fallbackSlides
-  const slide = slides[activeSlide] ?? slides[0]  
+  const carouselRotating = isLandingPage && carouselPlaying && slides.length > 1
+  const slide = slides[activeSlide] ?? slides[0]
   const heroImage = slide.imageUrl
     ?? `${import.meta.env.BASE_URL}${slide.art}.webp`
   const authLabel = authLoading ? 'Please wait…' : user ? 'Sign Out' : 'Sign In'
+
+  useEffect(() => {
+    if (!carouselRotating) return
+
+    const motionPreference = window.matchMedia(REDUCED_MOTION_QUERY)
+
+    function pauseForReducedMotion(event) {
+      if (event.matches) setCarouselPlaying(false)
+    }
+
+    const timer = window.setTimeout(() => {
+      setActiveSlide((activeSlide + 1) % slides.length)
+    }, HERO_SLIDE_DURATION)
+
+    motionPreference.addEventListener('change', pauseForReducedMotion)
+    return () => {
+      window.clearTimeout(timer)
+      motionPreference.removeEventListener('change', pauseForReducedMotion)
+    }
+  }, [activeSlide, carouselRotating, slides])
+
+  function pauseCarouselOnKeyboardFocus(event) {
+    if (event.target.matches(':focus-visible')) setCarouselPlaying(false)
+  }
 
   function changeSlide(offset) {
     setActiveSlide(
@@ -415,29 +359,21 @@ export default function App() {
     openAvailability(bookingProvider, bookingPackage)
   }
 
-  if (window.location.pathname.replace(/\/$/, '') === '/admin/catalog') {
+  if (pagePath === '/admin/catalog') {
     return <AdminCatalogPage user={user} authLoading={authLoading} />
   }
 
-  if (window.location.pathname.replace(/\/$/, '') === '/my-bookings') {
+  if (pagePath === '/my-bookings') {
     return <MyBookingsPage user={user} authLoading={authLoading} />
   }
 
   return (
     <div className="site" id="home">
+      <SiteMotion />
       <header className="navbar">
         <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
-          <span className="brand-icon" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="19"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            >
-              <rect x="4" y="6" width="16" height="14" rx="3" />
-              <path d="M8 3.5v5m8-5v5M4 11h16m-11 5 2 2 4-4" />
-            </svg>
+          <span className="eventflow-brand-mark" aria-hidden="true">
+            <img src="/eventflow-logo.png" alt="" />
           </span>
           E-Vent Flow Cavite
         </a>
@@ -501,13 +437,25 @@ export default function App() {
 
       <main>
         <section
-          className={`hero hero-${slide.art}`}
+          className={`hero hero-${slide.art} hero-ken-burns`}
           aria-label="Featured services"
           aria-roledescription="carousel"
+          onFocus={pauseCarouselOnKeyboardFocus}
+          style={{ '--hero-slide-duration': `${HERO_SLIDE_DURATION}ms` }}
         >
-          {heroImage && <img className="hero-art" src={heroImage} alt="" />}
+          {heroImage && (
+            <div className="hero-ken-burns__backdrop" aria-hidden="true">
+              <img
+                key={`${slide.id ?? slide.art}:${heroImage}`}
+                className="hero-ken-burns__photo"
+                data-motion-paused={slides.length > 1 && !carouselPlaying ? '' : undefined}
+                src={heroImage}
+                alt=""
+              />
+            </div>
+          )}
 
-          <div className="hero-copy" aria-live="polite">
+          <div className="hero-copy" aria-live={carouselRotating ? 'off' : 'polite'}>
             <p className="eyebrow">{slide.eyebrow}</p>
 
             <h1>
@@ -546,6 +494,14 @@ export default function App() {
               <button
                 type="button"
                 className="arrow"
+                aria-label={carouselPlaying ? 'Pause slideshow' : 'Play slideshow'}
+                onClick={() => setCarouselPlaying((playing) => !playing)}
+              >
+                <span aria-hidden="true">{carouselPlaying ? 'Ⅱ' : '▶︎'}</span>
+              </button>
+              <button
+                type="button"
+                className="arrow"
                 aria-label="Previous slide"
                 onClick={() => changeSlide(-1)}
               >
@@ -577,7 +533,7 @@ export default function App() {
           )}
         </section>
 
-        <section id="services" className="content-section" aria-labelledby="service-heading">
+        <section id="services" className="content-section" aria-labelledby="service-heading" data-motion-reveal>
           <div className="section-heading">
             <h2 id="service-heading">Our three event service sectors</h2>
             <p>Find the right package for your event.</p>
@@ -585,8 +541,8 @@ export default function App() {
 
           <div className="service-grid">
             {services.map((service) => (
-              <article className="service-card" key={service.theme}>
-                <Artwork type={service.theme} className="service-art" />
+              <article className="service-card" key={service.theme} data-motion-card data-themed-card>
+                <SectorArtwork sector={service.sector} />
 
                 <div className="service-copy">
                   <div className="service-top">
@@ -615,6 +571,7 @@ export default function App() {
           id="reviews"
           className="content-section reviews"
           aria-labelledby="reviews-heading"
+          data-motion-reveal
         >
           <div className="section-heading">
             <h2 id="reviews-heading">Customer reviews</h2>

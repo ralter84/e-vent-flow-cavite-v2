@@ -1,0 +1,77 @@
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ken-burns .hero-ken-burns__photo {
+    animation: hero-ken-burns var(--hero-slide-duration) ease-out forwards;
+  }
+
+  .hero-ken-burns__photo[data-motion-paused] {
+    animation-play-state: paused;
+  }
+
+  @keyframes hero-ken-burns {
+    to {
+      transform: translate(-2%, -1%) scale(1.1);
+    }
+  }
+  [data-motion-reveal] {
+    transition:
+      opacity 320ms ease-out,
+      translate 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  [data-motion-reveal].motion-pending {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  [data-motion-reveal].motion-pending:focus-within {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+
+  .button.primary,
+  .button.outline {
+    transition:
+      translate 150ms ease-out,
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+
+  .button:is(.primary, .outline):not(:disabled):not([aria-disabled='true']):active {
+    translate: 0 1px;
+  }
+
+  dialog.info-dialog[open] {
+    animation: eventflow-dialog-in 180ms ease-out both;
+  }
+
+  @keyframes eventflow-dialog-in {
+    from {
+      opacity: 0;
+      translate: 0 7px;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button.primary:not(:disabled):not([aria-disabled='true']):hover:not(:active) {
+    translate: 0 -2px;
+  }
+
+  [data-motion-card] {
+    transition:
+      translate 180ms ease-out,
+      box-shadow 180ms ease-out;
+  }
+
+  [data-motion-card]:hover {
+    translate: 0 -3px;
+    box-shadow: 0 8px 20px rgb(28 25 23 / 9%);
+  }
+}

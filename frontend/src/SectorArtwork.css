@@ -1,0 +1,310 @@
+.sector-art {
+  position: relative;
+  isolation: isolate;
+  height: 100px;
+  overflow: hidden;
+}
+
+/* Sunday Color Studio */
+
+.sector-art--studio {
+  background: linear-gradient(115deg, #654035, #a16a4d 55%, #e5ad73);
+}
+
+.sector-art__studio-sun {
+  position: absolute;
+  top: -20px;
+  left: 65%;
+  width: 78px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd499;
+  box-shadow: 0 0 28px 9px #ffd49990;
+}
+
+.sector-art__star {
+  position: absolute;
+  z-index: 1;
+  width: 7px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 3px #ffd68c);
+}
+
+.sector-art__star::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #fff6dc;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  content: '';
+}
+
+.sector-art__couple {
+  position: absolute;
+  bottom: -6px;
+  left: 66%;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  transform-origin: center bottom;
+}
+
+.sector-art__person {
+  position: relative;
+  width: 24px;
+  height: 40px;
+  border-radius: 55% 55% 0 0;
+}
+
+.sector-art__person::before {
+  position: absolute;
+  top: -14px;
+  left: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #583b33;
+  content: '';
+}
+
+.sector-art__person--dress {
+  background: #f5d3ad;
+}
+
+.sector-art__person--suit {
+  height: 49px;
+  background: #40302d;
+}
+
+.sector-art--studio::after {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+/* SnoopDough Rental Cart */
+
+.sector-art--cart {
+  background: linear-gradient(115deg, #754533, #ae704d 58%, #d6a478);
+}
+
+.sector-art__cart {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: min(54%, 170px);
+  height: 78px;
+  translate: -50% 0;
+  border: 5px solid #573225;
+  border-top: 0;
+  background: linear-gradient(#573225 60%, #a86243 60%);
+  transform-origin: center bottom;
+}
+
+.sector-art__awning {
+  position: absolute;
+  top: -7px;
+  left: -8%;
+  width: 116%;
+  height: 23px;
+  background: repeating-linear-gradient(108deg, #f8d7aa 0 15px, #9a3412 15px 29px);
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+  transform-origin: top center;
+}
+
+.sector-art__bread {
+  position: absolute;
+  bottom: 34px;
+  left: 27%;
+  width: 22px;
+  height: 13px;
+  border-radius: 18px 18px 0 0;
+  background: #ffc970;
+  box-shadow: 17px 0 #ffd68e, 40px 0 #ffc970, 57px 0 #ffd68e;
+}
+
+.sector-art__counter {
+  position: absolute;
+  bottom: 27px;
+  left: -4%;
+  width: 108%;
+  height: 8px;
+  border-radius: 3px;
+  background: #ffe3bc;
+}
+
+.sector-art__steam {
+  position: absolute;
+  bottom: 43px;
+  width: 8px;
+  height: 15px;
+  border-left: 2px solid #fff4e2;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* Projector Rental Cavite */
+
+.sector-art--projector {
+  background: linear-gradient(115deg, #1d2a43, #425a7f 60%, #617596);
+}
+
+.sector-art__beam {
+  position: absolute;
+  inset: 12px 15% 0 18%;
+  background: linear-gradient(110deg, #b9d8ff90, #fff4cc8c);
+  clip-path: polygon(0 100%, 56% 15%, 87% 0, 100% 75%);
+  opacity: 0.22;
+}
+
+.sector-art__screen {
+  position: absolute;
+  top: 8px;
+  right: 12%;
+  width: min(56%, 190px);
+  height: 76px;
+  overflow: hidden;
+  border: 5px solid #fcf2de;
+  border-radius: 4px;
+  background: #182943;
+}
+
+.sector-art__screen-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #89a4cb;
+  filter: brightness(0.62);
+  transition: filter 450ms ease-out;
+}
+
+.sector-art__screen-sun {
+  position: absolute;
+  top: 7px;
+  right: 20%;
+  width: 18px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffce7b;
+}
+
+.sector-art__mountains {
+  position: absolute;
+  right: -8%;
+  bottom: -4px;
+  left: -8%;
+  height: 46px;
+  background: #2d456c;
+  clip-path: polygon(0 100%, 26% 10%, 50% 63%, 67% 27%, 100% 100%);
+}
+
+[data-themed-card]:is(:hover, :focus-within) .sector-art__screen-scene {
+  filter: brightness(1.14);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sector-art__studio-sun {
+    animation: sector-sun-pulse 4.8s ease-in-out infinite alternate;
+  }
+
+  .sector-art__star {
+    animation: sector-twinkle 2.8s ease-in-out var(--star-delay) infinite;
+  }
+
+  .sector-art__couple {
+    animation: sector-sway 4s ease-in-out infinite alternate;
+  }
+
+  [data-themed-card]:is(:hover, :focus-within) .sector-art--studio::after {
+    animation: sector-camera-flash 300ms ease-out both;
+  }
+
+  .sector-art__steam {
+    animation: sector-steam 2.6s ease-out var(--steam-delay) infinite;
+  }
+
+  [data-themed-card]:is(:hover, :focus-within) .sector-art__awning {
+    animation: sector-awning-bounce 560ms ease-in-out;
+  }
+
+  [data-themed-card]:is(:hover, :focus-within) .sector-art__cart {
+    animation: sector-cart-wiggle 600ms ease-in-out;
+  }
+
+  [data-themed-card]:is(:hover, :focus-within) .sector-art__beam {
+    animation: sector-beam-flicker 1.8s ease-in-out infinite alternate;
+  }
+
+  [data-themed-card]:is(:hover, :focus-within) .sector-art__screen-sun {
+    animation: sector-screen-drift 4.4s ease-in-out infinite alternate;
+  }
+
+  [data-themed-card]:is(:hover, :focus-within) .sector-art__mountains {
+    animation: sector-screen-drift 3.2s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes sector-sun-pulse {
+    from { transform: scale(1); opacity: 0.82; }
+    to { transform: scale(1.09); opacity: 1; }
+  }
+
+  @keyframes sector-twinkle {
+    0%, 100% {
+      opacity: 0.18;
+      transform: scale(0.65);
+      filter: drop-shadow(0 0 1px #ffd68c);
+    }
+
+    42% {
+      opacity: 1;
+      transform: scale(1.3);
+      filter: drop-shadow(0 0 5px #ffd68c);
+    }
+  }
+
+  @keyframes sector-sway {
+    from { transform: rotate(-1.2deg); }
+    to { transform: rotate(1.2deg); }
+  }
+
+  @keyframes sector-camera-flash {
+    from { opacity: 0.6; }
+    to { opacity: 0; }
+  }
+
+  @keyframes sector-steam {
+    0% { opacity: 0; transform: translateY(4px); }
+    30% { opacity: 0.55; }
+    100% { opacity: 0; transform: translate(6px, -15px); }
+  }
+
+  @keyframes sector-awning-bounce {
+    40% { transform: translateY(-3px) rotate(1deg); }
+    70% { transform: translateY(1px); }
+  }
+
+  @keyframes sector-cart-wiggle {
+    30% { transform: translateX(-2px) rotate(-1deg); }
+    65% { transform: translateX(2px) rotate(1deg); }
+  }
+
+  @keyframes sector-beam-flicker {
+    0%, 100% { opacity: 0.38; }
+    38% { opacity: 0.47; }
+    65% { opacity: 0.32; }
+  }
+
+  @keyframes sector-screen-drift {
+    to { transform: translateX(5px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sector-art__screen-scene {
+    transition: none;
+  }
+}
