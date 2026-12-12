@@ -182,17 +182,43 @@
     border-right-color: var(--border);
   }
 }
-.hero-ken-burns {
+
+.eventflow-brand-mark {
   position: relative;
-  isolation: isolate;
+  display: block;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
 }
 
-.hero-ken-burns__backdrop {
+.eventflow-brand-mark > img {
+  position: absolute;
+  top: -30%;
+  left: -50%;
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: auto;
+}
+
+.hero.hero-ken-burns {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  height: auto;
+  min-height: 350px;
+  padding: 0;
+}
+
+.hero-ken-burns > .hero-ken-burns__backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  border-radius: inherit;
   pointer-events: none;
 }
 
@@ -206,15 +232,24 @@
 }
 
 .hero-ken-burns__backdrop::after {
-  content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgb(28 25 23 / 92%) 0%,
-    rgb(28 25 23 / 68%) 38%,
-    rgb(28 25 23 / 12%) 78%
+    rgb(28 25 23 / 94%) 0%,
+    rgb(28 25 23 / 72%) 38%,
+    rgb(28 25 23 / 12%) 85%
   );
+  content: '';
+}
+
+.hero-ken-burns > .hero-ken-burns__copy {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 56rem);
+  max-width: none;
+  min-width: 0;
+  padding: 2rem clamp(1.25rem, 3vw, 3rem) 4rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {

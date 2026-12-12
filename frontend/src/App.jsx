@@ -14,6 +14,7 @@ import CustomerReviews from './CustomerReviews.jsx'
 import { CustomerChat } from './LiveChat.jsx'
 import SiteMotion from './SiteMotion.jsx'
 import SectorArtwork from './SectorArtwork.jsx'
+import './App.css'
 const services = [
   {
     name: 'Sunday Color Studio',
@@ -373,7 +374,7 @@ export default function App() {
       <header className="navbar">
         <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
           <span className="eventflow-brand-mark" aria-hidden="true">
-            <img src="/eventflow-logo.png" alt="" />
+            <img src="/eventflow-logo.png" alt="" width="32" height="32" />
           </span>
           E-Vent Flow Cavite
         </a>
@@ -441,7 +442,6 @@ export default function App() {
           aria-label="Featured services"
           aria-roledescription="carousel"
           onFocus={pauseCarouselOnKeyboardFocus}
-          style={{ '--hero-slide-duration': `${HERO_SLIDE_DURATION}ms` }}
         >
           {heroImage && (
             <div className="hero-ken-burns__backdrop" aria-hidden="true">
@@ -455,7 +455,7 @@ export default function App() {
             </div>
           )}
 
-          <div className="hero-copy" aria-live={carouselRotating ? 'off' : 'polite'}>
+          <div className="hero-copy hero-ken-burns__copy" aria-live={carouselRotating ? 'off' : 'polite'}>
             <p className="eyebrow">{slide.eyebrow}</p>
 
             <h1>
